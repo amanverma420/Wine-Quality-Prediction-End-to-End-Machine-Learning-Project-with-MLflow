@@ -1,12 +1,45 @@
-# 🍷 Wine Quality Prediction: End-to-End Machine Learning Project with MLflow
+# 🍷 Wine Quality Prediction: End-to-End MLOps Project with MLflow
 
-[![Python Version](https://img.shields.io/badge/python-3.8-blue.svg)](https://www.python.org/)
+[![Python Version](https://img.shields.io/badge/python-3.9-blue.svg)](https://www.python.org/)
 [![MLflow](https://img.shields.io/badge/MLflow-v2.2.2-orange.svg)](https://mlflow.org/)
 [![Framework](https://img.shields.io/badge/Framework-Flask-red.svg)](https://flask.palletsprojects.com/)
-[![AWS](https://img.shields.io/badge/AWS-EC2%20%26%20ECR-yellow.svg)](https://aws.amazon.com/)
+[![Deployment](https://img.shields.io/badge/Deployed%20on-Render-brightgreen.svg)](https://wine-quality-prediction-end-to-end.onrender.com/)
 [![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-brightgreen.svg)](https://github.com/features/actions)
 
-An industrial-grade, modular, end-to-end Machine Learning project to predict wine quality based on its physicochemical properties. This project incorporates standard industry practices: configuration/schema management, strict parameter control, experiment tracking with **MLflow**, and a complete CI/CD deployment pipeline to **AWS (EC2 & ECR)** using **GitHub Actions**.
+An industrial-grade, modular, end-to-end Machine Learning project to predict wine quality based on its physicochemical properties. This project incorporates standard industry MLOps practices: configuration/schema management, strict parameter control, experiment tracking with **MLflow**, and containerized deployment with **Docker** on **Render** and **AWS (EC2 & ECR)**.
+
+🔗 **Live Link:** [https://wine-quality-prediction-end-to-end.onrender.com/](https://wine-quality-prediction-end-to-end.onrender.com/)
+
+---
+
+## 🎨 Project Dashboard Preview
+
+The application serves a sleek, responsive interface where you can input chemical features of the wine and get an instant quality prediction.
+
+> [!NOTE]
+> Predictions are powered by an ElasticNet regression model, optimized and tracked through MLflow.
+
+---
+
+## 📊 Sample Prediction Test
+
+You can test the live prediction endpoint using the following sample data points:
+
+| Physicochemical Property | Sample Test Input Value |
+|--------------------------|-------------------------|
+| **Fixed Acidity**        | `7.4`                   |
+| **Volatile Acidity**     | `0.7`                   |
+| **Citric Acid**          | `0.0`                   |
+| **Residual Sugar**       | `1.9`                   |
+| **Chlorides**            | `0.076`                 |
+| **Free Sulfur Dioxide**  | `11.0`                  |
+| **Total Sulfur Dioxide** | `34.0`                  |
+| **Density**              | `0.9978`                |
+| **pH**                   | `3.51`                  |
+| **Sulphates**            | `0.56`                  |
+| **Alcohol**              | `9.4`                   |
+
+**Expected Prediction Result:** `5.31636683` (representing a typical medium-quality classification).
 
 ---
 
@@ -49,68 +82,57 @@ graph TD
 
 ---
 
-## ⚙️ Standard Workflow for Updating Code
+## ⚙️ Standard MLOps Workflow
 
-To add new features or modify the ML pipelines, follow this sequence:
+To update or extend this project, follow this clean step-by-step pipeline update pattern:
 
-1. Update `config/config.yaml` to specify artifact directories and configurations.
-2. Update `schema.yaml` to define strict columns, types, and the target column.
-3. Update `params.yaml` to configure model hyperparameters.
-4. Update the entities in `src/mlProject/entity/config_entity.py`.
-5. Update the configuration manager in `src/mlProject/config/configuration.py`.
-6. Update the components under `src/mlProject/components/`.
-7. Update the execution pipeline under `src/mlProject/pipeline/`.
-8. Update the main coordinator `main.py`.
-9. Update the Flask web app `app.py`.
+1. **Configuration**: Update `config/config.yaml` to specify artifact directories and configuration parameters.
+2. **Schema**: Update `schema.yaml` to define column schemas, types, and the target variable.
+3. **Hyperparameters**: Update `params.yaml` to configure model hyperparameters.
+4. **Entity**: Update the entities in `src/mlProject/entity/config_entity.py`.
+5. **Config Manager**: Update the configuration manager in `src/mlProject/config/configuration.py`.
+6. **Components**: Update the components under `src/mlProject/components/`.
+7. **Pipeline**: Update the execution pipeline under `src/mlProject/pipeline/`.
+8. **Main Script**: Update the coordinator `main.py`.
+9. **Web App**: Update the Flask web app `app.py`.
 
 ---
 
 ## 🚀 How to Run Locally
 
 ### Prerequisites
-
-- Conda or virtualenv installed on your machine.
-- Python 3.8
+- Python 3.9+
+- Conda or virtualenv installed
 
 ### 1. Setup the Environment
-
 Clone the repository and create a clean conda environment:
-
 ```bash
-git clone https://github.com/amanverma420/wine-quality-prediction.git
-cd wine-quality-prediction
+git clone https://github.com/amanverma420/End-to-end-ML-Project-with-MLflow.git
+cd End-to-end-ML-Project-with-MLflow
 
-# Create env
-conda create -n mlproj python=3.8 -y
+# Create and activate environment
+conda create -n mlproj python=3.9 -y
 conda activate mlproj
 ```
 
 ### 2. Install Dependencies
-
-Install the requirements and the internal python package `mlProject`:
-
 ```bash
 pip install -r requirements.txt
 ```
 
 ### 3. Run the Training Pipeline
-
-Execute the full training pipeline, which triggers data ingestion, schema validation, data splitting, model training, and evaluation reporting:
-
+Run the full training pipeline (ingestion, schema validation, data splitting, model training, and evaluation reporting):
 ```bash
 python main.py
 ```
 
 ### 4. Run the Web App
-
 Launch the Flask web server to access the model inference interface:
-
 ```bash
 python app.py
 ```
-
-- **Inference Page:** Open your browser and navigate to `http://localhost:8080/`. You can input new wine parameters to predict the wine quality score instantly.
-- **Trigger Training via API:** Navigating to `http://localhost:8080/train` executes the `main.py` pipeline synchronously.
+* **Inference Page:** Open your browser and navigate to `http://localhost:8080/`. You can input new wine parameters to predict the wine quality score instantly.
+* **Trigger Training via API:** Navigating to `http://localhost:8080/train` executes the `main.py` pipeline synchronously.
 
 ---
 
@@ -119,7 +141,7 @@ python app.py
 This project logs model hyperparameters (`alpha`, `l1_ratio`), metrics (`rmse`, `mae`, `r2`), and saves the trained models inside MLflow.
 
 ### Local Tracking
-To run the MLflow UI locally and view all local metrics:
+To run the MLflow UI locally:
 ```bash
 mlflow ui
 ```
@@ -131,18 +153,18 @@ We use DagsHub as the remote hosting server for MLflow. To track metrics remotel
 1. Export your tracking credentials to your environment variables:
    ```bash
    # Linux/macOS
-   export MLFLOW_TRACKING_URI=https://dagshub.com/entbappy/End-to-end-Machine-Learning-Project-with-MLflow.mlflow
-   export MLFLOW_TRACKING_USERNAME=entbappy
+   export MLFLOW_TRACKING_URI=https://dagshub.com/amanverma420/End-to-end-ML-Project-with-MLflow.mlflow
+   export MLFLOW_TRACKING_USERNAME=amanverma420
    export MLFLOW_TRACKING_PASSWORD=your_dagshub_token
 
    # Windows (Command Prompt)
-   set MLFLOW_TRACKING_URI=https://dagshub.com/entbappy/End-to-end-Machine-Learning-Project-with-MLflow.mlflow
-   set MLFLOW_TRACKING_USERNAME=entbappy
+   set MLFLOW_TRACKING_URI=https://dagshub.com/amanverma420/End-to-end-ML-Project-with-MLflow.mlflow
+   set MLFLOW_TRACKING_USERNAME=amanverma420
    set MLFLOW_TRACKING_PASSWORD=your_dagshub_token
 
    # Windows (PowerShell)
-   $env:MLFLOW_TRACKING_URI="https://dagshub.com/entbappy/End-to-end-Machine-Learning-Project-with-MLflow.mlflow"
-   $env:MLFLOW_TRACKING_USERNAME="entbappy"
+   $env:MLFLOW_TRACKING_URI="https://dagshub.com/amanverma420/End-to-end-ML-Project-with-MLflow.mlflow"
+   $env:MLFLOW_TRACKING_USERNAME="amanverma420"
    $env:MLFLOW_TRACKING_PASSWORD="your_dagshub_token"
    ```
 
@@ -166,7 +188,7 @@ The CI/CD pipeline built with GitHub Actions automatically builds the Docker ima
 
 ### Step 2: Set up AWS ECR
 1. Create a Private Repository in Elastic Container Registry (ECR).
-2. Save the repository URI (e.g., `566373416292.dkr.ecr.ap-south-1.amazonaws.com/mlproj`).
+2. Save the repository URI.
 
 ### Step 3: Launch & Setup AWS EC2 (Ubuntu)
 1. Launch an EC2 Ubuntu virtual machine.
