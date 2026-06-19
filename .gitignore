@@ -158,3 +158,4 @@ cython_debug/
 #.idea/
 
 artifacts/*
+!artifacts/model_trainer/model.joblib
